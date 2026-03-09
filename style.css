@@ -1,0 +1,907 @@
+/* ==========================================
+   VARIABLES & BASE
+   ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: white;
+    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   SECTION COMMUNE (WHITE SECTIONS)
+   ========================================== */
+.white-section {
+    background-color: white;
+    color: black;
+    padding: 80px 96px;
+}
+
+.section-actualites,
+.section-engagements,
+.section-carriere {
+    padding-top: 0;
+}
+
+.section-title-container {
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: 40px;
+    font-weight: 700;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100px;
+    height: 6px;
+    background-color: #FF7900;
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: #FF7900;
+    font-weight: 700;
+    margin-left: 16px;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+.hero-section {
+    display: flex;
+    height: 700px;
+    overflow: hidden;
+}
+
+.hero-left {
+    background-color: #000000;
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.hero-right {
+    background-color: #F2F2F2;
+    flex: 0.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-title {
+    font-size: 96px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 0.9;
+    margin-bottom: 48px;
+}
+
+.text-orange {
+    color: #FF7900;
+}
+
+.btn-orange {
+    background-color: #FF7900;
+    border: none;
+    color: black;
+    font-weight: 700;
+    padding: 16px 48px;
+    border-radius: 50px;
+    width: fit-content;
+    font-size: 19px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    display: inline-block;
+}
+
+.btn-orange:hover {
+    background-color: #ff9233;
+    color: black;
+}
+
+.hero-image-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image {
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 80%;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    border-radius: 20px;
+}
+
+/* ==========================================
+   SECTION CHIFFRES
+   ========================================== */
+.stats-bar {
+    background-color: #F2F2F2;
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stat-icon {
+    max-width: 50px;
+    max-height: 50px;
+    width: auto;
+    height: auto;
+}
+
+.stat-content b {
+    font-size: 24px;
+    display: block;
+    line-height: 1;
+}
+
+.stat-content span {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ==========================================
+   SECTION ACTUALITÉS
+   ========================================== */
+.news-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+}
+
+.news-card-main {
+    background-color: black;
+    color: white;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card-main img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.news-card-main-body {
+    padding: 40px;
+}
+
+.badge-green {
+    background-color: rgba(0, 128, 85, 0.8);
+    color: white;
+    padding: 5px 13px;
+    border-radius: 5px;
+    font-size: 13px;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.news-card-main-title {
+    color: #FF7900;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.news-card-main-text {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    color: #ccc;
+}
+
+.news-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.news-card-secondary {
+    background-color: #F2F2F2;
+    padding: 32px;
+    border-radius: 20px;
+}
+
+.news-card-secondary h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.news-card-secondary p {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 24px;
+}
+
+.btn-outline-dark {
+    border: 1px solid black;
+    color: black;
+    background: transparent;
+    padding: 10px 32px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+}
+
+.btn-outline-dark:hover {
+    background-color: black;
+    color: white;
+}
+
+.btn-orange-small {
+    background-color: #FF7900;
+    color: black;
+    padding: 13px 40px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Bouton "Voir plus" prenant toute la largeur de la sidebar ou centré en bas */
+.news-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+}
+
+.btn-news-more {
+    padding: 14px 64px;
+    border-radius: 10px;
+}
+
+.btn-full-width {
+    width: 100%;
+    text-align: center;
+}
+
+/* ==========================================
+   SECTION NOS ENGAGEMENTS
+   ========================================== */
+.engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 80px;
+}
+
+.engagement-card {
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    transition: transform 0.2s;
+}
+
+.engagement-card:hover {
+    transform: translateY(-5px);
+}
+
+.engagement-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.img-focus-top {
+    object-position: top center;
+}
+
+.engagement-card-body {
+    padding: 32px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.engagement-card-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    line-height: 1.2;
+}
+
+.border-purple { border-color: #A885D8; }
+.border-yellow { border-color: #FFD200; }
+.border-green  { border-color: #50BE87; }
+
+/* ==========================================
+   SECTION CARRIÈRE
+   ========================================== */
+.career-banner {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    height: 450px;
+    object-fit: cover;
+    margin-bottom: 32px;
+}
+
+.career-intro-text {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    max-width: 1000px;
+}
+
+.career-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 80px;
+}
+
+.career-card {
+    background-color: #F2F2F2;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.career-card-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.career-card-header img {
+    max-width: 24px;
+    max-height: 24px;
+    width: auto;
+    height: auto;
+}
+
+.career-card-text {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 32px;
+}
+
+.btn-postuler {
+    background-color: #FF7900;
+    color: black;
+    border: none;
+    padding: 13px 40px;
+    border-radius: 10px;
+    font-weight: 700;
+    width: fit-content;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-postuler:hover {
+    background-color: #e66d00;
+    color: black;
+}
+
+/* ==========================================
+   SECTION VIDÉO & FOOTER
+   ========================================== */
+.video-section {
+    background-color: #000000;
+    color: white;
+    padding: 80px 96px;
+}
+
+.video-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.video-sidebar {
+    width: 100%;
+}
+
+.video-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid white;
+}
+
+.video-item {
+    padding: 24px 0;
+    border-bottom: 1px solid white;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.video-item.active {
+    font-weight: 700;
+    color: #FF7900;
+}
+
+.video-item:not(.active) {
+    color: #666;
+}
+
+.video-item:hover {
+    color: white;
+}
+
+.video-item::after {
+    content: "→";
+    position: absolute;
+    right: 0;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateX(-10px);
+}
+
+.video-item.active::after {
+    opacity: 1;
+    transform: translateX(0);
+    color: #FF7900;
+}
+
+.video-player-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.video-player-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background-color: #1a1a1a;
+    width: 100%;
+}
+
+.video-player-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.video-player-wrapper img.fade-out {
+    opacity: 0;
+}
+
+.video-player-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 60px;
+    background-color: #FF0000;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s;
+}
+
+.play-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.play-button::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent white;
+    margin-left: 5px;
+}
+
+.video-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.pagination-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid white;
+    background: transparent;
+    transition: all 0.3s;
+}
+
+.pagination-dot.active {
+    width: 30px;
+    height: 10px;
+    background-color: #FF7900;
+    border-color: #FF7900;
+    border-radius: 5px;
+}
+
+.footer-socials {
+    margin-top: 64px;
+    display: flex;
+    gap: 24px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.social-icon:hover {
+    border-color: #FF7900;
+    color: #FF7900;
+}
+
+/* ==========================================
+   RESPONSIVE — TABLETTE (≤ 1200px)
+   ========================================== */
+@media (max-width: 1200px) {
+    .white-section {
+        padding: 64px 48px;
+    }
+
+    .video-section {
+        padding: 64px 48px;
+    }
+
+    .hero-left {
+        padding-right: 24px;
+    }
+
+    .hero-title {
+        font-size: 64px;
+    }
+
+    .btn-orange {
+        font-size: 16px;
+        padding: 14px 32px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    /* Actualités : colonne unique */
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-card-main img {
+        height: 300px;
+    }
+
+    /* Engagements : 2 colonnes */
+    .engagement-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Vidéo : empilée, lecteur en premier */
+    .video-container {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 40px;
+    }
+
+    /* Carrière */
+    .career-card-header {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ========================================== */
+@media (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    .white-section {
+        padding: 40px 20px;
+    }
+
+    .video-section {
+        padding: 40px 20px;
+    }
+
+    /* --- HERO : empilé, image en dessous --- */
+    .hero-section {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hero-left {
+        flex: none;
+        width: 100%;
+        padding: 48px 20px;
+    }
+
+    .hero-right {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 40px;
+        letter-spacing: -1px;
+        margin-bottom: 32px;
+    }
+
+    .btn-orange {
+        font-size: 15px;
+        padding: 14px 24px;
+        width: 100%;
+        text-align: center;
+        border-radius: 12px;
+    }
+
+    /* --- TITRES --- */
+    .section-title-container {
+        text-align: left;
+        margin-bottom: 24px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        padding-bottom: 15px;
+    }
+
+    .section-title::after {
+        left: 15%;
+        transform: translateX(-30%);
+        width: 60px;
+    }
+
+    .section-subtitle {
+        display: block;
+        margin-left: 0;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
+    /* --- CHIFFRES : colonne unique --- */
+    .stats-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        padding: 24px;
+        margin-bottom: 40px;
+    }
+
+    /* --- ACTUALITÉS : colonne unique --- */
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .news-card-main img {
+        height: 200px;
+    }
+
+    .news-card-main-body {
+        padding: 20px;
+    }
+
+    .news-card-main-title {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+
+    .news-card-main-text {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    /* Sidebar actualités : scroll horizontal */
+    .news-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 16px;
+        scrollbar-width: none;
+        padding-bottom: 8px;
+    }
+
+    .news-sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .news-card-secondary {
+        flex: 0 0 78vw;
+        padding: 20px;
+    }
+
+    .news-card-secondary h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .news-card-secondary p {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .news-footer {
+        margin-top: 24px;
+    }
+
+    .btn-news-more {
+        width: 100%;
+        text-align: center;
+        padding: 13px 20px;
+    }
+
+    .btn-full-width {
+        
+       
+        display: block;
+    }
+
+    /* --- ENGAGEMENTS : scroll horizontal --- */
+    .engagement-grid {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 16px;
+        scrollbar-width: none;
+        padding-bottom: 8px;
+        margin-bottom: 40px;
+    }
+
+    .engagement-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .engagement-card {
+        flex: 0 0 78vw;
+        border-radius: 16px;
+    }
+
+    .engagement-card img {
+        height: 200px;
+    }
+
+    .engagement-card-title {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+
+    .engagement-card-body {
+        padding: 20px;
+    }
+
+    /* --- CARRIÈRE --- */
+    .career-banner {
+        height: 200px;
+        margin-bottom: 24px;
+    }
+
+    .career-intro-text {
+        font-size: 15px;
+        margin-bottom: 28px;
+    }
+
+    .career-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 40px;
+    }
+
+    .career-card {
+        padding: 24px;
+    }
+
+    .career-card-header {
+        font-size: 18px;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .career-card-text {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .btn-postuler {
+        width: 100%;
+        text-align: center;
+        padding: 13px 20px;
+    }
+
+    /* --- VIDÉO : lecteur en premier, liste en dessous --- */
+    .video-container {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 24px;
+    }
+
+    .video-item {
+        font-size: 15px;
+        padding: 16px 0;
+    }
+
+    .play-button {
+        width: 60px;
+        height: 46px;
+    }
+
+    /* --- FOOTER SOCIALS --- */
+    .footer-socials {
+        margin-top: 40px;
+        justify-content: center;
+    }
+}
